@@ -1,0 +1,5 @@
+Lab tasks/
+*.pdf
+.idea/
+.DS_Store
+target/

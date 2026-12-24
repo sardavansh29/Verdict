@@ -10,50 +10,74 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-import java.util.LinkedHashSet;
-import java.util.Locale;
+import java.util.HashSet;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Entity
 @Table(name = "film_entries")
-@Getter
-@Setter
-@NoArgsConstructor
 public class FilmEntry {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String title;
 
+    @Column(nullable = false)
     private String synopsis;
 
     @ElementCollection
     @CollectionTable(name = "film_entry_tags", joinColumns = @JoinColumn(name = "film_entry_id"))
     @Column(name = "tag")
-    private Set<String> tags = new LinkedHashSet<>();
+    private Set<String> tags = new HashSet<>();
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "filmmaker_id", nullable = false)
     private FilmmakerProfile owner;
 
-    @PrePersist
-    @PreUpdate
-    private void normalizeTags() {
-        if (tags != null) {
-            tags = tags.stream()
-                    .filter(tag -> tag != null && !tag.trim().isEmpty())
-                    .map(tag -> tag.trim().toLowerCase(Locale.ROOT))
-                    .collect(Collectors.toCollection(LinkedHashSet::new));
-        }
+    public FilmEntry() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getSynopsis() {
+        return synopsis;
+    }
+
+    public void setSynopsis(String synopsis) {
+        this.synopsis = synopsis;
+    }
+
+    public Set<String> getTags() {
+        return tags;
+    }
+
+    public void setTags(Set<String> tags) {
+        this.tags = tags;
+    }
+
+    public FilmmakerProfile getOwner() {
+        return owner;
+    }
+
+    public void setOwner(FilmmakerProfile owner) {
+        this.owner = owner;
     }
 }
